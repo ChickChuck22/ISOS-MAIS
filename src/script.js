@@ -93,9 +93,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ── Navigation Buttons ───────────────────────────────────────
-    nextBtn.addEventListener('click', () => showSlide(currentSlideIndex + 1));
-    prevBtn.addEventListener('click', () => showSlide(currentSlideIndex - 1));
+    // ── Touch/Click Navigation ──────────────────────────────────
+    slides.forEach(slide => {
+        slide.addEventListener('click', (e) => {
+            // Ignorar se clicar em botões ou links internos
+            if (e.target.closest('button, a')) return;
+            
+            const width = window.innerWidth;
+            const clickX = e.clientX;
+            
+            if (clickX > width / 2) {
+                showSlide(currentSlideIndex + 1); // Clique na direita: Avança
+            } else {
+                showSlide(currentSlideIndex - 1); // Clique na esquerda: Volta
+            }
+        });
+    });
+
+    // ── Navigation Buttons (Se existirem) ────────────────────────
+    if (nextBtn) nextBtn.addEventListener('click', () => { showSlide(currentSlideIndex + 1); closeMenu(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { showSlide(currentSlideIndex - 1); closeMenu(); });
 
     // ── Keyboard Navigation ──────────────────────────────────────
     document.addEventListener('keydown', (e) => {
@@ -109,5 +126,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    console.log(`[ISO & MAIS] Engine OK — ${TOTAL} slides, no-scroll mode.`);
+    console.log(`[ISO & MAIS] Engine Zen — ${TOTAL} slides.`);
 });

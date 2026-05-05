@@ -127,6 +127,11 @@ body {
 
 .menu-toggle:hover .hamburger::after { width: 24px; }
 
+/* Estado Fechado (Garante que volte ao normal) */
+#main-nav.nav-collapsed .hamburger { background: #fff; }
+#main-nav.nav-collapsed .hamburger::before { transform: rotate(0) translateY(-8px); width: 24px; opacity: 1; }
+#main-nav.nav-collapsed .hamburger::after { transform: rotate(0) translateY(8px); width: 16px; opacity: 1; }
+
 /* Estado Aberto (X) */
 #main-nav.nav-open .hamburger { background: transparent; }
 #main-nav.nav-open .hamburger::before { transform: rotate(45deg) translateY(0); width: 24px; }
@@ -219,78 +224,15 @@ body {
     transition: background var(--transition-slow);
 }
 
-.nav-controls {
-    display: flex;
-    gap: 0.5rem;
-    flex-shrink: 0;
-}
-
-.nav-controls button {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: var(--transition-fast);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.nav-controls button:hover {
-    background: var(--theme-color);
-    border-color: var(--theme-color);
-    transform: scale(1.1);
-}
-
-/* Nav right group */
-.nav-right {
-    position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    padding: 0.5rem 1.5rem;
-    border-radius: 100px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all var(--transition-slow);
-}
-
-/* Ocultar barra de controles quando o menu estiver aberto para não poluir */
-#main-nav.nav-open ~ .nav-right {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* Slide counter */
-.slide-counter {
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-    min-width: 3rem;
-    text-align: center;
-    transition: color var(--transition-slow);
-}
-
-/* Progress bar */
+/* Progress bar fixa no topo */
 #progress-bar {
     position: fixed;
-    top: var(--nav-height);
+    top: 0;
     left: 0;
     height: 3px;
     width: 0%;
     background: var(--theme-color);
-    z-index: 999;
+    z-index: 2500;
     transition: width 0.5s ease, background-color var(--transition-slow);
     box-shadow: 0 0 10px var(--theme-color);
 }
@@ -811,24 +753,97 @@ body {
 
 @media (max-width: 768px) {
     :root {
-        --side-padding: 4%;
-        --nav-height: 64px;
+        --side-padding: 3%;
+        --nav-height: 55px;
     }
-    .nav-links { display: none; }
-    .slide-counter { display: none; }
-    #slide-intro { text-align: left; align-items: flex-start; }
-    .hero-title { font-size: clamp(1.8rem, 8vw, 3rem); }
-    .hero-desc { font-size: 0.875rem; margin-bottom: 1.5rem; }
-    /* No mobile, cards sempre lado a lado */
-    .side-cards { flex-direction: row; }
-    .card { flex: 1; }
-    .refs-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .slide {
+        padding-top: 65px; /* Altura do nav + um pequeno respiro */
+        padding-bottom: 1.5rem;
+        /* Scroll absoluto para mobile */
+        overflow-y: auto !important;
+        pointer-events: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Mostrar uma barra de scroll bem fina para o usuário saber que pode descer */
+    .slide::-webkit-scrollbar {
+        width: 3px;
+        display: block;
+    }
+    .slide::-webkit-scrollbar-thumb {
+        background: var(--theme-color);
+        border-radius: 10px;
+    }
+
+    .slide-inner {
+        height: auto;
+        min-height: min-content;
+        gap: 0.4rem;
+    }
+
+    .slide-header-box {
+        margin-bottom: 0.5rem;
+    }
+
+    .slide-header-box h2 { 
+        font-size: 1.4rem; 
+        line-height: 1.2;
+    }
+    
+    .badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+    }
+
+    .subtitle { 
+        font-size: 0.75rem; 
+        margin-top: 0.2rem;
+    }
+
+    .grid-content { 
+        gap: 0.6rem; 
+        display: block; /* Empilha tudo para ganhar espaço vertical */
+    }
+
+    .main-info > p { 
+        font-size: 0.85rem; 
+        line-height: 1.3;
+        margin-bottom: 0.8rem;
+    }
+
+    .feature-list {
+        gap: 0.5rem;
+    }
+
+    .feature-item {
+        padding: 0.6rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .feature-item strong { font-size: 0.85rem; }
+    .feature-item p { font-size: 0.75rem; line-height: 1.2; }
+
+    .side-cards { 
+        margin-top: 0.8rem;
+        display: flex;
+        flex-direction: column; 
+        gap: 0.5rem;
+    }
+    
+    .card { 
+        padding: 0.7rem; 
+    }
+    
+    .card h4 { font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .card ul li { font-size: 0.75rem; margin-bottom: 0.2rem; }
 }
 
 @media (max-width: 480px) {
+    .hero-title { font-size: 2rem; }
     .cta-group { flex-direction: column; }
     .refs-grid { grid-template-columns: 1fr; }
-    /* Tela muito pequena: oculta o 1º card (mantém só o highlight) */
-    .side-cards .card:not(.highlight) { display: none; }
     .extra-info { display: none; }
+    /* No celular muito pequeno, focamos no conteúdo principal */
+    .side-cards .card:not(.highlight) { display: none; }
 }
