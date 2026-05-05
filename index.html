@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISOS & MAIS — Normas ISO e Segurança do Trabalho</title>
+    <meta name="description" content="Apresentação interativa sobre normas ISO e Segurança do Trabalho: ISO 9000, 14000, 45001, APR e PT.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body class="theme-intro">
+
+    <!-- Canvas de fundo animado (z-index: -1) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <nav id="main-nav" class="nav-collapsed">
+        <div class="logo">ISOS<span>&</span>MAIS</div>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir Menu">
+            <span class="hamburger"></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#slide-intro" class="active" data-slide="0">Início</a></li>
+            <li><a href="#slide-iso9000" data-slide="1">ISO 9000</a></li>
+            <li><a href="#slide-iso45001" data-slide="2">ISO 45001</a></li>
+            <li><a href="#slide-iso14000" data-slide="3">ISO 14000</a></li>
+            <li><a href="#slide-apr" data-slide="4">APR</a></li>
+            <li><a href="#slide-pt" data-slide="5">PT</a></li>
+            <li><a href="#slide-siglas" data-slide="6">Siglas</a></li>
+            <li><a href="#slide-proposito" data-slide="7">Propósito</a></li>
+            <li><a href="#slide-references" data-slide="8">Fontes</a></li>
+        </ul>
+        <div class="nav-right">
+            <span id="slide-counter" class="slide-counter">1 / 9</span>
+            <div class="nav-controls">
+                <button id="prev-btn" title="Anterior (← ou ↑)">↑</button>
+                <button id="next-btn" title="Próximo (→ ou ↓)">↓</button>
+            </div>
+        </div>
+    </nav>
+    <!-- Barra de progresso no topo -->
+    <div id="progress-bar"></div>
+
+    <main id="slide-container">
+
+        <!-- ===================== SLIDE 1: INTRO ===================== -->
+        <section id="slide-intro" class="slide" data-theme="intro">
+            <div class="slide-content">
+                <span class="badge">Educação Técnica & Normativa</span>
+                <h1 class="hero-title">Excelência em <br><span class="accent">Segurança e Qualidade</span></h1>
+                <p class="hero-desc">Descubra como as normas ISO e as práticas de segurança transformam o ambiente de trabalho em espaços de alta performance e proteção.</p>
+                <div class="cta-group">
+                    <button class="btn-primary" onclick="document.getElementById('slide-iso9000').scrollIntoView({behavior:'smooth'})">Explorar Normas</button>
+                    <button class="btn-secondary" onclick="document.getElementById('slide-references').scrollIntoView({behavior:'smooth'})">Ver Fontes</button>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+                <span>Role para navegar</span>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 2: ISO 9000 ===================== -->
+        <section id="slide-iso9000" class="slide" data-theme="iso9000">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Sistemas de Gestão</span>
+                    <h2>ISO 9000</h2>
+                    <p class="subtitle">Fundamentos e Vocabulário da Qualidade</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>O que é?</h3>
+                            <p>A ISO 9000 é a família de normas que estabelece os fundamentos, conceitos e terminologia dos Sistemas de Gestão da Qualidade (SGQ). Ela serve como o "dicionário" da qualidade para que empresas de qualquer setor falem a mesma língua.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>Para que serve?</strong>
+                                <p>Estrutura processos de forma padronizada, garantindo resultados previsíveis e consistentes para o cliente.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Onde se aplica?</strong>
+                                <p>Indústria, comércio, serviços, saúde, educação — qualquer organização, de qualquer porte.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Empresas que utilizam</strong>
+                                <p>Toyota, Embraer, Petrobras, hospitais certificados, construtoras e mais de 1 milhão de organizações globalmente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Principais Objetivos</h4>
+                            <ul>
+                                <li>Satisfação do Cliente</li>
+                                <li>Melhoria Contínua (PDCA)</li>
+                                <li>Eficiência Operacional</li>
+                                <li>Redução de desperdícios</li>
+                                <li>Conformidade de processos</li>
+                            </ul>
+                        </div>
+                        <div class="card highlight">
+                            <h4>Benefícios Reais</h4>
+                            <p>Redução de custos, credibilidade no mercado, acesso a licitações e contratos internacionais, e maior satisfação dos colaboradores.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="extra-info">
+                    <div class="fact-box">
+                        <span class="fact-icon">💡</span>
+                        <div><strong>Curiosidade:</strong> A ISO 9000 <em>não é certificável</em> — ela define os conceitos. A norma que as empresas buscam para obter a certificação é a <strong>ISO 9001</strong>. Existem mais de <strong>1,2 milhão de certificações ISO 9001</strong> ativas no mundo. <em>(Fonte: ISO.org, 2024)</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 3: ISO 45001 ===================== -->
+        <section id="slide-iso45001" class="slide" data-theme="iso45001">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Saúde & Segurança Ocupacional</span>
+                    <h2>ISO 45001</h2>
+                    <p class="subtitle">Gestão de Saúde e Segurança no Trabalho</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>O que é?</h3>
+                            <p>Publicada em 2018, a ISO 45001 é a norma internacional oficial que sucedeu a OHSAS 18001. Ela estabelece requisitos para um Sistema de Gestão de Saúde e Segurança Ocupacional (SSO), com foco em prevenir acidentes e doenças do trabalho de forma proativa.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>Para que serve?</strong>
+                                <p>Fornecer uma estrutura para gerenciar riscos ocupacionais, reduzir acidentes e criar ambientes de trabalho seguros e saudáveis.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Diferença da OHSAS 18001</strong>
+                                <p>A ISO 45001 exige o envolvimento ativo da Alta Direção, análise de contexto organizacional e participação dos trabalhadores nas decisões de segurança.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Setores que utilizam</strong>
+                                <p>Construção civil, indústria química, mineração, petróleo & gás, logística e qualquer setor com atividades de risco.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Principais Objetivos</h4>
+                            <ul>
+                                <li>Eliminar/reduzir riscos ocupacionais</li>
+                                <li>Conformidade com legislação (NRs)</li>
+                                <li>Engajamento dos trabalhadores</li>
+                                <li>Prevenção proativa de acidentes</li>
+                                <li>Melhoria contínua da SSO</li>
+                            </ul>
+                        </div>
+                        <div class="card highlight">
+                            <h4>Impacto Real</h4>
+                            <p>Empresas certificadas registram até <strong>70% menos acidentes graves</strong> e redução significativa de custos com afastamentos e indenizações. <em>(Fonte: OSHA)</em></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="extra-info">
+                    <div class="fact-box">
+                        <span class="fact-icon">⚠️</span>
+                        <div><strong>Dado alarmante:</strong> Segundo a OIT (Organização Internacional do Trabalho), <strong>2,3 milhões de trabalhadores morrem por ano</strong> em decorrência de acidentes ou doenças do trabalho. A ISO 45001 foi criada como resposta global a essa estatística. <em>(Fonte: OIT/ILO, 2023)</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 4: ISO 14000 ===================== -->
+        <section id="slide-iso14000" class="slide" data-theme="iso14000">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Gestão Ambiental</span>
+                    <h2>ISO 14000</h2>
+                    <p class="subtitle">Sistema de Gestão Ambiental — Sustentabilidade Empresarial</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>O que é?</h3>
+                            <p>A família ISO 14000 estabelece diretrizes para o Sistema de Gestão Ambiental (SGA) de organizações. Norma voluntária e internacionalmente reconhecida, orienta as empresas a identificar, controlar e reduzir seus impactos ambientais de forma sistemática.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>Para que serve?</strong>
+                                <p>Criar um roteiro para minimizar desperdícios, prevenir poluição e melhorar continuamente o desempenho ambiental da organização.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Principais normas da família</strong>
+                                <p><strong>ISO 14001</strong> (certificável — SGA), <strong>ISO 14020</strong> (rotulagem ambiental), <strong>ISO 14040</strong> (análise do ciclo de vida de produtos).</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Empresas que utilizam</strong>
+                                <p>Natura, Bosch, Volkswagen do Brasil, Suzano Papel e Celulose e mais de 300 mil organizações certificadas no mundo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Principais Objetivos</h4>
+                            <ul>
+                                <li>Proteção ao meio ambiente</li>
+                                <li>Conformidade com legislação ambiental</li>
+                                <li>Desenvolvimento sustentável</li>
+                                <li>Redução de emissões e resíduos</li>
+                                <li>Eficiência energética</li>
+                            </ul>
+                        </div>
+                        <div class="card highlight">
+                            <h4>Vantagem Competitiva</h4>
+                            <p>Empresas com ISO 14001 têm acesso facilitado a mercados internacionais, investidores ESG e redução de multas ambientais. <em>(Fonte: ABNT, 2023)</em></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="extra-info">
+                    <div class="fact-box">
+                        <span class="fact-icon">🌿</span>
+                        <div><strong>Dica importante:</strong> A ISO 14001 é compatível e pode ser integrada com a ISO 9001 e ISO 45001 num único <strong>Sistema de Gestão Integrado (SGI)</strong>, reduzindo burocracia e custos operacionais. <em>(Fonte: ISO.org)</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 5: APR ===================== -->
+        <section id="slide-apr" class="slide" data-theme="apr">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Gestão de Riscos</span>
+                    <h2>APR</h2>
+                    <p class="subtitle">Análise Preliminar de Risco — Segurança Proativa</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>O que é?</h3>
+                            <p>A APR é uma técnica de identificação e controle de riscos realizada <em>antes</em> do início de qualquer atividade. É um estudo detalhado de cada etapa do trabalho, mapeando perigos, avaliando riscos e definindo medidas de controle para proteger os trabalhadores.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>Estrutura básica da APR</strong>
+                                <p>Descrição da atividade → Perigo identificado → Risco associado → Medidas de controle → Responsável → Assinaturas.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Exemplo prático</strong>
+                                <p>Manutenção elétrica em altura: a APR mapeia os riscos de choque elétrico e queda, exige desenergização do circuito, uso de luvas isolantes, cinto de segurança e isolamento da área.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Base legal</strong>
+                                <p>Exigida pelas Normas Regulamentadoras NR-10 (eletricidade), NR-35 (trabalho em altura) e NR-33 (espaços confinados). <em>(Fonte: Ministério do Trabalho)</em></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Objetivos da APR</h4>
+                            <ul>
+                                <li>Identificar perigos antes da atividade</li>
+                                <li>Definir medidas de controle</li>
+                                <li>Comunicar riscos à equipe</li>
+                                <li>Evidência documental de prevenção</li>
+                                <li>Conformidade com as NRs</li>
+                            </ul>
+                        </div>
+                        <div class="card highlight">
+                            <h4>Dica Crítica</h4>
+                            <p>A APR <em>não é burocracia</em>. É um processo de discussão real entre a equipe. Assinar sem entender os riscos é um erro grave que pode gerar responsabilidade civil e criminal.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="extra-info">
+                    <div class="fact-box">
+                        <span class="fact-icon">📋</span>
+                        <div><strong>Curiosidade:</strong> A APR tem origem na metodologia militar americana dos anos 1960, chamada <em>Preliminary Hazard Analysis (PHA)</em>, e foi adaptada para a indústria petroquímica e depois para todos os setores. <em>(Fonte: USP — Engenharia de Segurança)</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 6: PT ===================== -->
+        <section id="slide-pt" class="slide" data-theme="pt">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Controle de Atividades de Risco</span>
+                    <h2>PT</h2>
+                    <p class="subtitle">Permissão de Trabalho — Autorização Formal de Segurança</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>O que é?</h3>
+                            <p>A Permissão de Trabalho (PT) é um documento formal e controlado que autoriza a execução de atividades perigosas ou não rotineiras. Funciona como um "check-list" de segurança que certifica que todos os riscos foram analisados e as medidas de controle estão implementadas antes do início do trabalho.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>Quando é obrigatória?</strong>
+                                <p>Trabalho em altura, espaços confinados, trabalhos a quente (solda, corte), serviços elétricos energizados, escavações e manutenção com bloqueio de energia. <em>(Fonte: NRs 10, 33, 34, 35)</em></p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Validade</strong>
+                                <p>Geralmente válida para um único turno de trabalho. Se o serviço for interrompido ou o turno mudar, a PT deve ser revalidada ou emitida novamente.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Arquivamento</strong>
+                                <p>Após o encerramento, deve ser arquivada pelo setor de Segurança do Trabalho por no mínimo 5 anos ou conforme norma específica da empresa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Objetivos da PT</h4>
+                            <ul>
+                                <li>Autorização formal e rastreável</li>
+                                <li>Comunicação entre turnos/equipes</li>
+                                <li>Conscientização dos trabalhadores</li>
+                                <li>Responsabilização clara</li>
+                                <li>Conformidade com NRs</li>
+                            </ul>
+                        </div>
+                        <div class="card highlight">
+                            <h4>Dica Prática</h4>
+                            <p>A via original da PT deve permanecer <strong>afixada no local de trabalho</strong>, visível para todos. Apenas profissionais capacitados e autorizados podem emiti-la. <em>(Fonte: Fundacentro)</em></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="extra-info">
+                    <div class="fact-box">
+                        <span class="fact-icon">🔐</span>
+                        <div><strong>Erro comum:</strong> Tratar a PT como mera burocracia. Ela é um processo que deve gerar <em>discussão, inspeção e alinhamento</em> real entre toda a equipe antes de qualquer intervenção. <em>(Fonte: Bernhoeft Consultoria / OSHA)</em></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 7: SIGLAS (GLOSSÁRIO) ===================== -->
+        <section id="slide-siglas" class="slide" data-theme="siglas">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Glossário Técnico</span>
+                    <h2>Dicionário de Siglas</h2>
+                    <p class="subtitle">Tradução dos principais termos utilizados</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>Siglas de Gestão</h3>
+                            <p>Entender estas siglas é o primeiro passo para dominar a linguagem das normas internacionais e da segurança do trabalho.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>ISO (International Organization for Standardization)</strong>
+                                <p>Organização Internacional de Padronização que cria normas mundiais.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>SGQ (Sistema de Gestão da Qualidade)</strong>
+                                <p>Foco na satisfação do cliente e melhoria contínua dos processos.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>PDCA (Plan-Do-Check-Act)</strong>
+                                <p>Ciclo fundamental de gestão: Planejar, Fazer, Checar e Agir.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Segurança & Ambiente</h4>
+                            <ul class="siglas-list">
+                                <li><strong>SSO:</strong> Saúde e Segurança Ocupacional</li>
+                                <li><strong>SGA:</strong> Sistema de Gestão Ambiental</li>
+                                <li><strong>SGI:</strong> Sistema de Gestão Integrado</li>
+                                <li><strong>APR:</strong> Análise Preliminar de Riscos</li>
+                                <li><strong>PT:</strong> Permissão de Trabalho</li>
+                                <li><strong>NR:</strong> Norma Regulamentadora</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 8: PROPÓSITO ===================== -->
+        <section id="slide-proposito" class="slide" data-theme="proposito">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Visão & Metodologia</span>
+                    <h2>Propósito & Alinhamento</h2>
+                    <p class="subtitle">Entendendo as escolhas técnicas deste treinamento</p>
+                </div>
+                <div class="grid-content">
+                    <div class="main-info">
+                        <div class="main-info-text">
+                            <h3>Lógica de Seleção: ISO 45001</h3>
+                            <p>A escolha da <strong>ISO 45001</strong> como pilar central deste treinamento deve-se à sua natureza de norma certíficável. Diferente da série 45000 (conceitual), a 45001 define os requisitos práticos para auditorias e conformidade real.</p>
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <strong>Rastreabilidade Técnica</strong>
+                                <p>Este treinamento foca nas normas de ação (9001, 14001, 45001) para garantir que o conhecimento tenha aplicação imediata no ambiente corporativo.</p>
+                            </div>
+                            <div class="feature-item">
+                                <strong>Convergência de Sistemas</strong>
+                                <p>As normas apresentadas seguem a estrutura de alto nível da ISO, facilitando a implementação de Sistemas de Gestão Integrados (SGI).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side-cards">
+                        <div class="card">
+                            <h4>Pilares da Apresentação</h4>
+                            <ul>
+                                <li>Hierarquia Normativa clara</li>
+                                <li>Foco em requisitos de certificação</li>
+                                <li>Integração entre Qualidade e Segurança</li>
+                                <li>Aderência às NRs Brasileiras</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SLIDE 8: REFERÊNCIAS ===================== -->
+        <section id="slide-references" class="slide" data-theme="references">
+            <div class="slide-inner">
+                <div class="slide-header-box">
+                    <span class="badge">Bibliografia</span>
+                    <h2>Fontes & Referências</h2>
+                    <p class="subtitle">Toda informação técnica apresentada tem base em fontes confiáveis</p>
+                </div>
+                <div class="refs-grid">
+                    <div class="ref-card">
+                        <span class="ref-icon">🌐</span>
+                        <div>
+                            <strong>ISO.org</strong>
+                            <p>International Organization for Standardization — Fonte primária de todas as normas ISO (9000, 9001, 14001, 45001).</p>
+                            <a href="https://www.iso.org" target="_blank" rel="noopener">iso.org</a>
+                        </div>
+                    </div>
+                    <div class="ref-card">
+                        <span class="ref-icon">🇧🇷</span>
+                        <div>
+                            <strong>ABNT</strong>
+                            <p>Associação Brasileira de Normas Técnicas — Representante oficial da ISO no Brasil, publica as normas NBR ISO.</p>
+                            <a href="https://www.abnt.org.br" target="_blank" rel="noopener">abnt.org.br</a>
+                        </div>
+                    </div>
+                    <div class="ref-card">
+                        <span class="ref-icon">⚖️</span>
+                        <div>
+                            <strong>Ministério do Trabalho e Emprego</strong>
+                            <p>Base legal das Normas Regulamentadoras (NR-10, NR-33, NR-35) referenciadas na APR e na PT.</p>
+                            <a href="https://www.gov.br/trabalho-e-emprego" target="_blank" rel="noopener">gov.br/trabalho-e-emprego</a>
+                        </div>
+                    </div>
+                    <div class="ref-card">
+                        <span class="ref-icon">🔬</span>
+                        <div>
+                            <strong>Fundacentro</strong>
+                            <p>Fundação Jorge Duprat Figueiredo — Pesquisa em Segurança e Medicina do Trabalho no Brasil.</p>
+                            <a href="https://www.fundacentro.gov.br" target="_blank" rel="noopener">fundacentro.gov.br</a>
+                        </div>
+                    </div>
+                    <div class="ref-card">
+                        <span class="ref-icon">🌍</span>
+                        <div>
+                            <strong>OIT / ILO</strong>
+                            <p>Organização Internacional do Trabalho — Dados sobre acidentes e mortes ocupacionais no mundo (ISO 45001).</p>
+                            <a href="https://www.ilo.org" target="_blank" rel="noopener">ilo.org</a>
+                        </div>
+                    </div>
+                    <div class="ref-card">
+                        <span class="ref-icon">🛡️</span>
+                        <div>
+                            <strong>OSHA</strong>
+                            <p>Occupational Safety and Health Administration — Dados e práticas internacionais de segurança do trabalho.</p>
+                            <a href="https://www.osha.gov" target="_blank" rel="noopener">osha.gov</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="src/animator.js"></script>
+    <script src="src/script.js"></script>
+</body>
+</html>
